@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<section class="hero hero-page"></section>
+<section class="content-panel with-sidebar">
+  <article class="post">
+    <h1>{{ page.title }}</h1>
+    <p class="post-meta">
+      Published by
+      <a href="{{ site.data.authors[page.author].link | relative_url }}">{{ site.data.authors[page.author].name }}</a>
+      on {{ page.date | date: "%B %-d, %Y" }}
+    </p>
+    <div class="post-content">
+      {{ content }}
+    </div>
+    <p class="post-categories">Categories: <a href="{{ '/blog/' | relative_url }}">QLC</a></p>
+    {% include comments.html %}
+  </article>
+  <aside class="sidebar">
+    <h2>Related Posts</h2>
+    {% assign related = site.posts | where_exp: "p", "p.url != page.url" | slice: 0, 3 %}
+    {% for post in related %}
+      {% include post-card.html post=post compact=true %}
+    {% endfor %}
+  </aside>
+</section>

@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<section class="hero hero-home">
+  <div class="hero-content">
+    <h1>Welcome to QLC</h1>
+    <p class="tagline">{{ site.description }}</p>
+    <a class="btn-cta" href="{{ '/blog/' | relative_url }}">Read our blog</a>
+  </div>
+</section>
+<section class="content-panel">
+  <h2 class="section-title">Recent Posts</h2>
+  <div class="post-list">
+    {% for post in site.posts limit: 3 %}
+      {% include post-card.html post=post %}
+    {% endfor %}
+  </div>
+</section>

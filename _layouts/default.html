@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="icon" href="{{ '/assets/images/cropped-cropped-cropped-cropped-Screen-Shot-2017-12-09-at-1.41.00-PM.png' | relative_url }}" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css?family=Average+Sans:300,400,500,700|Actor:300,400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+{% feed_meta %}
+</head>
+<body class="{{ page.layout }}">
+{% include header.html %}
+<main>
+{{ content }}
+</main>
+{% include footer.html %}
+</body>
+</html>

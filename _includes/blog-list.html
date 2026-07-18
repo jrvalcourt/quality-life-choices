@@ -1,0 +1,15 @@
+{% assign page_posts = site.posts | slice: include.offset, 10 %}
+<div class="post-list">
+  {% for post in page_posts %}
+    {% include post-card.html post=post %}
+  {% endfor %}
+</div>
+<nav class="pagination">
+  {% if include.page_num > 1 %}<a class="pagination-prev" href="{{ include.prev_url | relative_url }}">&larr; Newer</a>{% endif %}
+  <span class="pagination-pages">
+    <a href="{{ '/blog/' | relative_url }}"{% if include.page_num == 1 %} class="current"{% endif %}>1</a>
+    <a href="{{ '/blog/page/2/' | relative_url }}"{% if include.page_num == 2 %} class="current"{% endif %}>2</a>
+    <a href="{{ '/blog/page/3/' | relative_url }}"{% if include.page_num == 3 %} class="current"{% endif %}>3</a>
+  </span>
+  {% if include.page_num < 3 %}<a class="pagination-next" href="{{ include.next_url | relative_url }}">Older &rarr;</a>{% endif %}
+</nav>

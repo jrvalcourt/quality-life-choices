@@ -1,0 +1,23 @@
+{% if page.comments and page.comments.size > 0 %}
+<section class="comments">
+  <h2 class="comments-title">{{ page.comments.size }} Comment{% unless page.comments.size == 1 %}s{% endunless %}</h2>
+  <ul class="comment-list">
+    {% for comment in page.comments %}
+      {% if comment.parent == 0 %}
+      <li class="comment" id="comment-{{ comment.id }}">
+        {% include comment-item.html comment=comment %}
+        <ul class="comment-replies">
+          {% for reply in page.comments %}
+            {% if reply.parent == comment.id %}
+            <li class="comment comment-reply" id="comment-{{ reply.id }}">
+              {% include comment-item.html comment=reply %}
+            </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

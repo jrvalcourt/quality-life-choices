@@ -1,0 +1,26 @@
+title: Quality Life Choices
+description: "Quality life choices, questionable life choices, or just another quarter life crisis"
+url: "https://jrvalcourt.github.io"
+baseurl: "/quality-life-choices"
+
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+exclude:
+  - scripts/
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/

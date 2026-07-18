@@ -1,0 +1,6 @@
+<article class="post-card{% if include.compact %} post-card-compact{% endif %}">
+  <p class="post-card-category"><a href="{{ '/blog/' | relative_url }}">QLC</a></p>
+  <h3 class="post-card-title"><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h3>
+  <p class="post-card-excerpt">{{ include.post.content | strip_html | truncatewords: 40 }} <a class="read-more" href="{{ include.post.url | relative_url }}">Read more</a></p>
+  <p class="post-card-byline">By <a href="{{ site.data.authors[include.post.author].link | relative_url }}">{{ site.data.authors[include.post.author].name }}</a>, {{ include.post.date | date: "%B %-d, %Y" }}</p>
+</article>
